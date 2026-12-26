@@ -1,0 +1,27 @@
+    button {
+      display: block;
+      width:500px ;  
+      height: 200px;
+      margin: 0 auto;           
+      font-size: 4em;         
+      padding: 10px 20px;     
+      border-radius: 35%;
+      background-color: #2784CD;
+      
+    }
+    img{
+    display: block;
+    margin: 0 auto;
+    width: 12.5%;
+    border-radius: 35%;
+    border: #2784CD;
+    }    
+    h1{
+      display: block;      
+      margin: 0 auto;
+      width:500px ;  
+      height: 200PX;
+      font-size: 3em;     
+      padding: 20px 30px; 
+      color: #140A2A;
+    }
