@@ -1,0 +1,69 @@
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+h2 {
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  color: #140A2A;
+  text-align: center;
+  font-size: clamp(1.25rem, 3vw, 3rem);
+}
+
+.autor-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto 0;
+  padding: 0.5rem;
+  color: #140A2A;
+  font-size: clamp(1rem, 2.5vw, 1.75rem);
+  overflow-wrap: anywhere;
+}
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 62.5rem;
+  height: auto;
+  margin: 2rem auto 0;
+  border-radius: 35%;
+}
+
+button {
+  display: block;
+  width: min(55%, 31.25rem);
+  min-height: clamp(4.5rem, 18vw, 12.5rem);
+  margin: clamp(1rem, 4vw, 3rem) 0 0;
+  padding: 0.5rem 1rem;
+  border-radius: 35%;
+  background-color: #2784CD;
+  font-size: clamp(1.5rem, 5vw, 4rem);
+}
+
+    /* Em telas mais largas, aproveita melhor o espaço da página e aproxima o botão da borda esquerda. */
+@media (min-width: 1024px) {
+  .container {
+    //* Remove o limite de largura para desktop, mantendo um pequeno espaço nas bordas da página. */
+    max-width: none;
+    padding-inline: clamp(1rem, 2vw, 2rem);
+  }
+
+  h2 {
+   /* Mantém o título centralizado e limita o comprimento de sua linha para facilitar a leitura. */
+    max-width: 80rem;
+    margin-inline: auto;
+  }
+
+  img {
+    /* Permite que a imagem aumente no desktop, mas evita que ela fique grande demais. */
+    max-width: 75rem;
+  }
+}
