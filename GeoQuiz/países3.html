@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz de bandeiras</title>
+  <link rel="stylesheet" href="estilo/style.css">
+  <style>
+    body {
+      background-color: #ffffff;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+    img {
+      display: block;
+      margin: 20px auto;
+      width: 400px;
+      border-radius: 20px;
+      border: 4px solid #2784CD;
+    }
+    h1 {
+      font-size: 60px;
+      color: #2784CD;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    button {
+      width: 300px;
+      height: 80px;
+      font-size: 1.5em;
+      border-radius: 20px;
+      border: none;
+      background-color: #2784CD;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #1c5e92;
+    }
+    #feedback {
+      font-size: 40px;
+      margin-top: 20px;
+    }
+    /* Faz com que o link para a página inicial pareça um botão, mantendo-o, ao mesmo tempo, como um link de página comum. */
+    .home-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 18px 30px;
+      border-radius: 20px;
+      background-color: #2784CD;
+      color: white;
+      font-size: 1.5em;
+      text-decoration: none;
+    }
+    /* Mantém o link oculto até que o JavaScript o revele após a última pergunta. */
+    .home-button[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz de Bandeiras</h1>
+  <img id="bandeira" src="" alt="Bandeira">
+  <div class="options">
+    <button onclick="responder('Sri Lanka')">Sri Lanka</button>
+    <button onclick="responder('Grécia')">Grécia</button>
+    <button onclick="responder('Cuba')">Cuba</button>
+    <button onclick="responder('Moçambique')">Moçambique</button>
+    <button onclick="responder('Turquia')">Turquia</button>
+  </div>
+  
+  <p id="feedback"></p>
+<!-- Este link retorna à página inicial e aparece apenas após o término do quiz. -->
+  <a id="home-button" class="home-button" href="inicio.html" hidden>
+    Voltar ao início
+  </a>
+
+  <script>
+    const lista = ["imagens/cuba.png", "imagens/turquia.png",
+      "imagens/sri_lanka.png", "imagens/grécia.png", "imagens/moçambique.png"];
+    const gabarito = ["Cuba", "Turquia", "Sri Lanka", "Grécia",
+      "Moçambique"];
+
+    let indice = 0;
+
+    function mostrarPergunta() {
+      document.getElementById("bandeira").src = lista[indice];
+      document.getElementById("feedback").textContent = "";
+    }
+
+    function responder(opcao) {
+      const feedback = document.getElementById("feedback");
+      if (opcao === gabarito[indice]) {
+        feedback.textContent = "✅ Correto!";
+        feedback.style.color = "green";
+      } else {
+        feedback.textContent = "❌ Errado! Resposta correta: " +
+                gabarito[indice];
+        feedback.style.color = "red";
+      }
+
+      setTimeout(() => {
+        indice++;
+        if (indice < lista.length) {
+          mostrarPergunta();
+        } else {
+          document.getElementById("bandeira").style.display = "none";
+          feedback.textContent = "🎉 Fim do quiz!";
+          feedback.style.color = "#2784CD";
+          // Exibe o link para a página inicial após todas as perguntas terem sido respondidas.
+          document.getElementById("home-button").hidden = false;
+        }
+      }, 1500);
+    }
+
+    mostrarPergunta();
+  </script>
+</body>
+</html>
